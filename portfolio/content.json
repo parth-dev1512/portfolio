@@ -5,12 +5,12 @@
       "cats": [
         "websites"
       ],
-      "preview": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782737935/trade_journal_ss_mxqddp.png",
       "desc": "A platform created for the Ashoka Society for International Trade and Foregin Policy to post their blogs.",
       "tags": [
         "Typescript",
         "CSS"
       ],
+      "preview": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782737935/trade_journal_ss_mxqddp.png",
       "link": "ACCESS",
       "url": "https://astifp.github.io/astifp/blog.html",
       "download": false
@@ -20,13 +20,13 @@
       "cats": [
         "websites"
       ],
-      "preview": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782737934/nexus_ss_decciq.png",
       "desc": "Ashoka's Skill Sharing Platform: A space for students and faculty to schedule sessions, find courses, and share expertise.",
       "tags": [
         "Javascript",
         "HTML",
         "CSS"
       ],
+      "preview": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782737934/nexus_ss_decciq.png",
       "link": "ACCESS",
       "url": "https://nexus-ashoka.vercel.app/",
       "download": false
@@ -36,12 +36,12 @@
       "cats": [
         "apps"
       ],
-      "preview": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782737934/memeboard_ss_wjtfg2.jpg",
       "desc": "A neo-brutalist meme soundboard application built for Android, featuring quick-access audio pads and custom uploads.",
       "tags": [
         "Java",
         "Android"
       ],
+      "preview": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782737934/memeboard_ss_wjtfg2.jpg",
       "link": "DOWNLOAD APK",
       "url": "code assets/memeboard.apk",
       "download": true
@@ -66,11 +66,11 @@
         "apps",
         "systems"
       ],
-      "preview": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782737934/erp_ss_l0wvi4.png",
       "desc": "A comprehensive Enterprise Resource Planning system designed for streamlined business operations and management.",
       "tags": [
         "Java"
       ],
+      "preview": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782737934/erp_ss_l0wvi4.png",
       "link": "",
       "url": "#",
       "download": false
@@ -80,13 +80,13 @@
       "cats": [
         "websites"
       ],
-      "preview": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782737934/theOtherHand_ss_iuawst.png",
       "desc": "A website made for people to practice their digital handwriting skills with daily challenges and writing worksheets.",
       "tags": [
         "Javascript",
         "HTML",
         "CSS"
       ],
+      "preview": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782737934/theOtherHand_ss_iuawst.png",
       "link": "ACCESS",
       "url": "https://parth-dev1512.github.io/theOtherHand/",
       "download": false
@@ -230,19 +230,19 @@
       "label": "Email",
       "value": "parthagarwal1512@gmail.com",
       "url": "mailto:parthagarwal1512@gmail.com",
-      "icon": "✉️"
+      "icon": ""
     },
     {
       "label": "LinkedIn",
       "value": "Parth Agarwal",
       "url": "https://www.linkedin.com/in/parth-agarwal1512/",
-      "icon": "🔗"
+      "icon": ""
     },
     {
       "label": "Instagram",
       "value": "@parthagarwal429",
       "url": "https://www.instagram.com/parthagarwal429/",
-      "icon": "📸"
+      "icon": ""
     }
   ],
   "ventures": [
@@ -269,7 +269,7 @@
       "links": [
         {
           "label": "View Details",
-          "url": "https://www.instagram.com/_.motifs._/"
+          "url": "https://www.instagram.com/.motifs./"
         }
       ],
       "image": "ventures/motifs.jpg"
