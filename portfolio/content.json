@@ -1,0 +1,514 @@
+{
+  "projects": [
+    {
+      "name": "International Trade Journal",
+      "cats": [
+        "websites"
+      ],
+      "preview": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782737935/trade_journal_ss_mxqddp.png",
+      "desc": "A platform created for the Ashoka Society for International Trade and Foregin Policy to post their blogs.",
+      "tags": [
+        "Typescript",
+        "CSS"
+      ],
+      "link": "ACCESS",
+      "url": "https://astifp.github.io/astifp/blog.html",
+      "download": false
+    },
+    {
+      "name": "Nexus",
+      "cats": [
+        "websites"
+      ],
+      "preview": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782737934/nexus_ss_decciq.png",
+      "desc": "Ashoka's Skill Sharing Platform: A space for students and faculty to schedule sessions, find courses, and share expertise.",
+      "tags": [
+        "Javascript",
+        "HTML",
+        "CSS"
+      ],
+      "link": "ACCESS",
+      "url": "https://nexus-ashoka.vercel.app/",
+      "download": false
+    },
+    {
+      "name": "Meme Soundboard",
+      "cats": [
+        "apps"
+      ],
+      "preview": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782737934/memeboard_ss_wjtfg2.jpg",
+      "desc": "A neo-brutalist meme soundboard application built for Android, featuring quick-access audio pads and custom uploads.",
+      "tags": [
+        "Java",
+        "Android"
+      ],
+      "link": "DOWNLOAD APK",
+      "url": "code assets/memeboard.apk",
+      "download": true
+    },
+    {
+      "name": "ReelGuard",
+      "cats": [
+        "apps"
+      ],
+      "desc": "An Android app that breaks the doom-scroll: after 4 Instagram Reels it sends Instagram to the background, shows a full-screen \"Kaam karle\" (get to work) screen and opens Google Tasks, with an instant kick-out if you head back to Reels within 5 minutes.",
+      "tags": [
+        "Kotlin",
+        "Android"
+      ],
+      "link": "VIEW REPO",
+      "url": "https://github.com/parth-dev1512/ReelGuard",
+      "download": false
+    },
+    {
+      "name": "ERP System",
+      "cats": [
+        "apps",
+        "systems"
+      ],
+      "preview": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782737934/erp_ss_l0wvi4.png",
+      "desc": "A comprehensive Enterprise Resource Planning system designed for streamlined business operations and management.",
+      "tags": [
+        "Java"
+      ],
+      "link": "",
+      "url": "#",
+      "download": false
+    },
+    {
+      "name": "theOtherHand",
+      "cats": [
+        "websites"
+      ],
+      "preview": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782737934/theOtherHand_ss_iuawst.png",
+      "desc": "A website made for people to practice their digital handwriting skills with daily challenges and writing worksheets.",
+      "tags": [
+        "Javascript",
+        "HTML",
+        "CSS"
+      ],
+      "link": "ACCESS",
+      "url": "https://parth-dev1512.github.io/theOtherHand/",
+      "download": false
+    },
+    {
+      "name": "Internship Database",
+      "cats": [
+        "automation"
+      ],
+      "desc": "An automatic internship database linked to Gmail.",
+      "tags": [
+        "Gmail",
+        "Google Sheets"
+      ],
+      "link": "ACCESS",
+      "url": "https://docs.google.com/spreadsheets/d/1eRBWT0UIEe35lysRv1rVdToMhCwosIa0_pOb-aG5hcM/edit?gid=575087873#gid=575087873",
+      "download": false
+    },
+    {
+      "name": "Photobooth",
+      "cats": [
+        "events"
+      ],
+      "desc": "A photobooth I built in code that can be set up anywhere with just a laptop, a camera and a printer.",
+      "tags": [
+        "Photobooth",
+        "Events"
+      ],
+      "link": "",
+      "url": "#",
+      "download": false
+    }
+  ],
+  "currentProjects": [
+    {
+      "name": "CS Society Website",
+      "desc": "Revamping the website for the Computer Science Society of Ashoka University as the President of the society.",
+      "progress": 50
+    },
+    {
+      "name": "AIFC Website",
+      "desc": "Building the website for the Ashoka Impact Finance Club.",
+      "progress": 20
+    },
+    {
+      "name": "Campus Classroom Booking",
+      "desc": "Integrating a classroom booking feature in Ashoka University's app for students.",
+      "progress": 10
+    },
+    {
+      "name": "Organisation Chatbot",
+      "desc": "A chatbot for automating chatrooms for organisations and offices at Ashoka University.",
+      "progress": 5
+    },
+    {
+      "name": "Projection Mapping Game",
+      "desc": "An interactive projection mapping game.",
+      "progress": 5
+    },
+    {
+      "name": "Docket",
+      "desc": "A package of Android and Windows tools for media professionals, starting with an interview assistant and an automatic flagging system for DaVinci Resolve.",
+      "progress": 80
+    },
+    {
+      "name": "Email Tracker",
+      "desc": "An email tracker.",
+      "progress": 10
+    },
+    {
+      "name": "One-Click Email Follow-Up",
+      "desc": "A one-click email follow-up button.",
+      "progress": 90
+    },
+    {
+      "name": "EasRes",
+      "desc": "An AI-based resume builder.",
+      "progress": 50
+    }
+  ],
+  "experience": [
+    {
+      "name": "Altudo",
+      "role": "AI Automation Intern",
+      "detail": "Interned on AI automation at Altudo."
+    },
+    {
+      "name": "Ashoka Impact Finance Club",
+      "role": "Director of Tech",
+      "detail": "Director of Tech for the Ashoka Impact Finance Club."
+    },
+    {
+      "name": "Computer Science Society",
+      "role": "President",
+      "detail": "Starting as a member and then eventually as the President of CS Society at Ashoka, we work on building a community of CS driven students and host events and workshops for the same at Ashoka University."
+    },
+    {
+      "name": "Birlasoft",
+      "role": "Software Testing Intern",
+      "detail": "Worked on testing and quality assurance for enterprise-level software solutions, ensuring high standards of reliability and performance."
+    },
+    {
+      "name": "IT Society",
+      "role": "Founder",
+      "detail": "A community-driven effort to build dialogue and host events around Technology in GD Goenka World School"
+    },
+    {
+      "name": "ASITFP",
+      "role": "Director of Technology",
+      "detail": "Played the role as the Director of Technology for Ashoka Society for International Trade and Foreign Policy, managin the society's online presence and IT ."
+    }
+  ],
+  "certificates": [
+    {
+      "title": "Basics of Digital Marketing",
+      "issuer": "Google",
+      "year": "2022",
+      "icon": ""
+    },
+    {
+      "title": "AI Fluency",
+      "issuer": "Anthropic",
+      "year": "2026",
+      "icon": ""
+    },
+    {
+      "title": "Introduction to MCP",
+      "issuer": "Anthropic",
+      "year": "2026",
+      "icon": ""
+    },
+    {
+      "title": "Introduction to agent skills",
+      "issuer": "Anthropic",
+      "year": "2026",
+      "icon": ""
+    }
+  ],
+  "contact": [
+    {
+      "label": "Email",
+      "value": "parthagarwal1512@gmail.com",
+      "url": "mailto:parthagarwal1512@gmail.com",
+      "icon": "✉️"
+    },
+    {
+      "label": "LinkedIn",
+      "value": "Parth Agarwal",
+      "url": "https://www.linkedin.com/in/parth-agarwal1512/",
+      "icon": "🔗"
+    },
+    {
+      "label": "Instagram",
+      "value": "@parthagarwal429",
+      "url": "https://www.instagram.com/parthagarwal429/",
+      "icon": "📸"
+    }
+  ],
+  "ventures": [
+    {
+      "name": "AGILE",
+      "year": "2020",
+      "status": "Halted",
+      "tagline": "Teenagers centric events",
+      "desc": "A platform for teenagers to connect and engage in fun activities and events.",
+      "links": [
+        {
+          "label": "View Details",
+          "url": "https://www.instagram.com/agile_org_/"
+        }
+      ],
+      "image": "ventures/agile.jpg"
+    },
+    {
+      "name": "MOTIFS",
+      "year": "2023",
+      "status": "Halted",
+      "tagline": "Office Supplies and Home Decor Brand",
+      "desc": "A brand that creates unique, stylish and customisable office supplies and home decor items.",
+      "links": [
+        {
+          "label": "View Details",
+          "url": "https://www.instagram.com/_.motifs._/"
+        }
+      ],
+      "image": "ventures/motifs.jpg"
+    },
+    {
+      "name": "NEXUS",
+      "year": "2026",
+      "status": "Building",
+      "tagline": "Ashoka's Skill Sharing Platform",
+      "desc": "A platform for students and faculty to schedule sessions, find courses, and share expertise.",
+      "links": [
+        {
+          "label": "The platform",
+          "url": "https://nexus-ashoka.vercel.app/#"
+        }
+      ],
+      "image": "ventures/nexus.png"
+    },
+    {
+      "name": "STORIES BY PARTH",
+      "year": "2020",
+      "status": "Active",
+      "tagline": "",
+      "desc": "A label for stories, with three published books and a running instagram page.",
+      "links": [
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/stories_by_parth/"
+        },
+        {
+          "label": "Agents of Shield",
+          "url": "https://www.amazon.in/Agents-Shield-Parth-Agarwal/dp/1649513151"
+        },
+        {
+          "label": "The Sci-Animals",
+          "url": "https://www.amazon.in/Sci-Animals-Agents-Shield-ebook/dp/B08TCBLVHQ?ref_=ast_author_dp&psc=1"
+        },
+        {
+          "label": "Sir: The Voyage",
+          "url": "https://www.amazon.in/Sir-Voyage-Parth-Agarwal/dp/1649513151"
+        }
+      ],
+      "image": "ventures/stories by parth.jpg",
+      "imageFit": "contain",
+      "gallery": [
+        "ventures/firstbook.jpg",
+        "ventures/secondbook.jpg",
+        "ventures/thirdbook.jpg"
+      ]
+    },
+    {
+      "name": "PHOTOBOOTH BY PARTH",
+      "year": "July 2026",
+      "status": "Active",
+      "tagline": "Photobooths for events",
+      "desc": "A business I run that brings a photobooth to events. Powered by software I wrote myself, it sets up anywhere with just a laptop, a camera and a printer. Started in July 2026.",
+      "links": []
+    }
+  ],
+  "community": [
+    {
+      "name": "Computer Science Society",
+      "role": "Member -> Head of Marketing -> President",
+      "color": "#FFD23F",
+      "sticker": "",
+      "detail": "Computer Science Society is a student-run organization that promotes the study and appreciation of computer science at Ashoka University."
+    },
+    {
+      "name": "Tinsukia Model United Nations",
+      "role": "Founder",
+      "color": "#9EEAFF",
+      "sticker": "",
+      "detail": "The first Model United Nations conference of Upper Assam"
+    },
+    {
+      "name": "Agneepath",
+      "role": "Member -> Head of Events and Logistics",
+      "color": "#FF6B6B",
+      "sticker": "",
+      "detail": "Agneepath is the Sports fest of Ashoka University, the biggest fest on campus."
+    }
+  ],
+  "creative": {
+    "films": [
+      {
+        "label": "Gali Number Paanch",
+        "src": "https://res.cloudinary.com/dajxyzvaz/video/upload/v1782738125/galiNumberPaanch_xei18z.mp4",
+        "type": "video"
+      },
+      {
+        "label": "Good Morning",
+        "src": "https://res.cloudinary.com/dajxyzvaz/video/upload/v1782738119/goodMorning_scfyjh.mp4",
+        "type": "video"
+      },
+      {
+        "label": "In The Loop",
+        "src": "https://res.cloudinary.com/dajxyzvaz/video/upload/v1782738114/inTheLoop_v31pu9.mp4",
+        "type": "video"
+      },
+      {
+        "label": "What's In The Head",
+        "src": "https://res.cloudinary.com/dajxyzvaz/video/upload/v1782738119/whatsInTheHead_sup5iz.mp4",
+        "type": "video"
+      },
+      {
+        "label": "KCDH Intro",
+        "src": "https://res.cloudinary.com/dajxyzvaz/video/upload/v1782738110/kcdh_intro_zfimxd.mov",
+        "type": "video"
+      },
+      {
+        "label": "KCDH Outro",
+        "src": "https://res.cloudinary.com/dajxyzvaz/video/upload/v1782738130/kcdh_outro_aqsa6p.mov",
+        "type": "video"
+      },
+      {
+        "label": "Packed",
+        "src": "https://res.cloudinary.com/dajxyzvaz/video/upload/v1782738118/packed_ribi41.mp4",
+        "type": "video"
+      }
+    ],
+    "designs": [
+      {
+        "label": "Newspaper Mockup",
+        "src": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782738715/Free_Newspaper_Mockup_grstr5.png",
+        "type": "image"
+      },
+      {
+        "label": "ID Card Mockup",
+        "src": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782738709/id_card_mockup_2_xdfucn.png",
+        "type": "image"
+      },
+      {
+        "label": "Asset 01",
+        "src": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782737994/image_2_c9g3bz.png",
+        "type": "image"
+      },
+      {
+        "label": "Asset 02",
+        "src": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782737995/image_3_ksexg4.png",
+        "type": "image"
+      },
+      {
+        "label": "Asset 03",
+        "src": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782735256/image_rvrf5m.png",
+        "type": "image"
+      },
+      {
+        "label": "Letter Mockup",
+        "src": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782738712/letter_mockup_etqhfh.png",
+        "type": "image"
+      },
+      {
+        "label": "Logo Mockup",
+        "src": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782738714/paper_logo_mockup_c1rrm7.png",
+        "type": "image"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782740662/1000086093_we7dic.jpg"
+      },
+      {
+        "src": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782740658/DSC01119_yq3jjs.jpg"
+      },
+      {
+        "src": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782740655/DSC02954_cupv1y.jpg"
+      },
+      {
+        "src": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782740654/DSC01198_ktgkgq.jpg"
+      },
+      {
+        "src": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782740654/WhatsApp_Image_2026-05-19_at_11.54.38_jq6psf.jpg"
+      },
+      {
+        "src": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782740652/DSC08060_dgibcx.jpg"
+      },
+      {
+        "src": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782740653/WhatsApp_Image_2026-05-19_at_11.53.31_w2aici.jpg"
+      },
+      {
+        "src": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782740649/pages_sx2fm7.jpg"
+      },
+      {
+        "src": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782740651/tractor_y1pr4k.jpg"
+      },
+      {
+        "src": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782740648/moon_yv0vs6.jpg"
+      },
+      {
+        "src": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782740645/goats_zgkgcq.jpg"
+      },
+      {
+        "src": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782740643/DSC01218_cmeqpe.jpg"
+      },
+      {
+        "src": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782740640/DSC01233_i0sjla.jpg"
+      },
+      {
+        "src": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782740640/DSC01558_ctrmoc.jpg"
+      },
+      {
+        "src": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782740636/AAGjZJwFQ24_1777607901406_gnqnm8.png"
+      },
+      {
+        "src": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782740633/DSC_0011_c8mzqg.jpg"
+      },
+      {
+        "src": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782740620/1000086045_keactl.jpg"
+      },
+      {
+        "src": "https://res.cloudinary.com/dajxyzvaz/image/upload/v1782740625/AAGjZJwFQ24_1777607633817_h9tbty.png"
+      }
+    ],
+    "podcast": [
+      {
+        "title": "Podcast Episode 01",
+        "url": "https://youtu.be/ENkfBsoeJY0?si=6nTQLiRQ2sgVBVsL",
+        "thumb": "https://img.youtube.com/vi/ENkfBsoeJY0/maxresdefault.jpg"
+      },
+      {
+        "title": "Podcast Episode 02",
+        "url": "https://youtu.be/0yMwjx-dJgE?si=sWt6CAGKRlQb64XI",
+        "thumb": "https://img.youtube.com/vi/0yMwjx-dJgE/maxresdefault.jpg"
+      },
+      {
+        "title": "Podcast Episode 03",
+        "url": "https://youtu.be/PzXHJKAg8Ig?si=GZNcvnewIOWkU_pS",
+        "thumb": "https://img.youtube.com/vi/PzXHJKAg8Ig/maxresdefault.jpg"
+      },
+      {
+        "title": "Podcast Episode 04",
+        "url": "https://youtu.be/jYrEBuLHUMw?si=y6oFTK7nbw_aEM4n",
+        "thumb": "https://img.youtube.com/vi/jYrEBuLHUMw/hqdefault.jpg"
+      },
+      {
+        "title": "Podcast Episode 05",
+        "url": "https://youtu.be/qjbh1V9Hb8A?si=zrY4fIx8EenEZjF7",
+        "thumb": "https://img.youtube.com/vi/qjbh1V9Hb8A/hqdefault.jpg"
+      }
+    ]
+  }
+}
