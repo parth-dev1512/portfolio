@@ -1197,6 +1197,16 @@
 
         return `
           <div class="pixel-container">
+            <div class="experience-section">
+              <div class="exp-header">
+                <span class="exp-title">Experience</span>
+                <div class="exp-line"></div>
+              </div>
+              <div class="pixel-ini-list">
+                ${initiativeHtml}
+              </div>
+            </div>
+            
             <div class="pixel-hero">
               <div class="pixel-title-wrap">
                 <span class="pixel-eyebrow">${s.eyebrow}</span>
@@ -1212,16 +1222,6 @@
               </div>
               <div class="pixel-nav">
                 ${s.nav.map(n => `<span class="pn-item${n === '/ALL' ? ' active' : ''}" data-filter="${n.slice(1).toLowerCase()}" role="button" tabindex="0">${n} (${n === '/ALL' ? s.projects.length : s.projects.filter(p => (p.cats || []).includes(n.slice(1).toLowerCase())).length})</span>`).join('')}
-              </div>
-            </div>
-            
-            <div class="experience-section">
-              <div class="exp-header">
-                <span class="exp-title">Other Experiences</span>
-                <div class="exp-line"></div>
-              </div>
-              <div class="pixel-ini-list">
-                ${initiativeHtml}
               </div>
             </div>
             
@@ -1245,6 +1245,8 @@
               </div>
             </div>
             
+            <div class="scroll-cue" aria-hidden="true"><span>SCROLL</span><i></i></div>
+
             <div class="pixel-footer-msg">
               SYSTEM_STATUS: ${s.hintRight} // (C) 2026 PARTH_DEV
             </div>

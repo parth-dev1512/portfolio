@@ -3747,3 +3747,38 @@ body {
     bottom: 16px;
   }
 }
+
+/* Scroll-down cue (code page, right edge) */
+.scroll-cue {
+  position: fixed;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #98fb98;
+  font-size: 11px;
+  letter-spacing: 3px;
+  pointer-events: none;
+  z-index: 5;
+}
+.scroll-cue span { writing-mode: vertical-rl; }
+.scroll-cue i {
+  width: 2px;
+  height: 48px;
+  background: rgba(152, 251, 152, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+.scroll-cue i::after {
+  content: "";
+  position: absolute;
+  left: 0; top: -40%;
+  width: 100%; height: 40%;
+  background: #98fb98;
+  animation: scrollCue 1.6s ease-in-out infinite;
+}
+@keyframes scrollCue { to { top: 100%; } }
+@media (max-width: 900px), (prefers-reduced-motion: reduce) { .scroll-cue { display: none; } }
