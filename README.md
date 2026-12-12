@@ -19,3 +19,18 @@ Hand-written HTML, CSS and JavaScript – no framework or build step.
 ```bash
 npx serve .
 ```
+
+## Editing content (Notion CMS)
+
+Projects, current projects, experience, certificates, contact links, ventures, community and the creative media lists live in the **Portfolio CMS** page in Notion (one database each). Add a row to add an item, untick **Published** to hide it, use **Order** to sort.
+
+`.github/workflows/sync-notion.yml` runs `scripts/sync-notion.mjs` every 15 minutes (or on demand from the Actions tab), writes `portfolio/content.json` and commits it when it changed. The site loads that file at runtime; the data in `portfolio/index.html` is only a fallback.
+
+One-time setup:
+1. Create an internal integration at notion.so/profile/integrations and copy its secret.
+2. On the Portfolio CMS page: ••• → Connections → add the integration.
+3. In the GitHub repo: Settings → Secrets → Actions → add `NOTION_TOKEN`.
+
+## Media
+
+Images and videos are served from Cloudinary with on-the-fly resizing (`f_auto,q_auto,w_…`); tile videos load a poster frame and only start streaming when scrolled into view. Paste plain Cloudinary URLs into Notion – the site adds the transformations.

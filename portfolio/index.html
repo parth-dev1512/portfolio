@@ -6,6 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Parth · Works</title>
   <meta name="description" content="Portfolio index — code, screen, venture, community." />
+  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+  <link rel="dns-prefetch" href="https://img.youtube.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -307,6 +309,72 @@
     ];
 
     // ──────────────────────────────────────────────────────────────
+    // MEDIA HELPERS — serve right-sized, compressed media from Cloudinary
+    // ──────────────────────────────────────────────────────────────
+    // cld(url, 'w_480') inserts a transformation; non-Cloudinary URLs pass through.
+    function cld(url, t) {
+      if (!url || url.indexOf('res.cloudinary.com') === -1 || url.indexOf('/upload/') === -1) return url;
+      return url.replace('/upload/', '/upload/f_auto,q_auto,' + t + '/');
+    }
+    const imgThumb = (u, w) => cld(u, 'w_' + w + ',c_limit');
+    // First frame of a video as a small JPEG, shown while the clip loads
+    const videoPoster = (u, w) => cld(u.replace(/\.\w+$/, '.jpg'), 'so_0,w_' + w + ',c_limit');
+    const videoSmall = (u, w) => cld(u, 'w_' + w + ',c_limit,vc_auto');
+    const ytThumb = u => (u || '').replace('/maxresdefault.jpg', '/hqdefault.jpg');
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    // Tile videos only load + play while on screen
+    const tileVideoObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        const v = e.target;
+        if (e.isIntersecting) {
+          if (!v.src) v.src = v.dataset.src;
+          const p = v.play(); if (p && p.catch) p.catch(() => { });
+        } else if (v.src) v.pause();
+      });
+    }, { rootMargin: '200px' }) : null;
+    function initTileVideos(root) {
+      root.querySelectorAll('video[data-src]').forEach(v => {
+        if (tileVideoObserver) tileVideoObserver.observe(v);
+      });
+    }
+
+    // ──────────────────────────────────────────────────────────────
+    // NOTION CMS — content.json is synced from the "Portfolio CMS" Notion page
+    // (see scripts/sync-notion.mjs). The data above is the fallback.
+    // ──────────────────────────────────────────────────────────────
+    function applyContent(c) {
+      const stop = id => STOPS.find(s => s.id === id);
+      const swap = (arr, next) => { if (Array.isArray(next) && next.length) arr.splice(0, arr.length, ...next); };
+      swap(CERTIFICATES, c.certificates);
+      swap(CONTACT_LINKS, c.contact);
+      const code = stop('code'), creative = stop('creative');
+      swap(code.projects, c.projects);
+      swap(code.currentProjects, c.currentProjects);
+      swap(code.initiatives, c.experience);
+      swap(stop('venture').ventures, c.ventures);
+      swap(stop('community').clubs, c.community);
+      const cr = c.creative || {};
+      Object.keys(cr).forEach(id => {
+        const sec = creative.sections.find(s => s.id === id);
+        if (sec) swap(sec.items, cr[id]);
+      });
+    }
+    function loadContent() {
+      if (!window.fetch) return;
+      fetch('content.json', { cache: 'no-cache' })
+        .then(r => r.ok ? r.json() : Promise.reject(r.status))
+        .then(c => {
+          const before = JSON.stringify([STOPS, CERTIFICATES, CONTACT_LINKS]);
+          applyContent(c);
+          if (JSON.stringify([STOPS, CERTIFICATES, CONTACT_LINKS]) === before) return;
+          initGlobalDropdowns();
+          renderPreview();
+        })
+        .catch(() => { /* keep built-in content */ });
+    }
+
+    // ──────────────────────────────────────────────────────────────
     // ICONS
     // ──────────────────────────────────────────────────────────────
     function iconSVG(kind, color) {
@@ -581,6 +649,7 @@
       // Special case for creative mode gallery
       if (STOPS[currentStop].id === 'creative') {
         attachCreativeGalleryEvents(container);
+        initTileVideos(container);
         initPhotoRevolvers(container);
         initPhotoGallery();
       }
@@ -654,7 +723,8 @@
 
       if (type === 'video') {
         const video = document.createElement('video');
-        video.src = src;
+        video.src = videoSmall(src, 1280);
+        video.poster = videoPoster(src, 1280);
         video.autoplay = true;
         video.muted = true;
         video.loop = true;
@@ -667,7 +737,8 @@
         };
       } else {
         const img = document.createElement('img');
-        img.src = src;
+        img.src = imgThumb(src, 1600);
+        img.decoding = 'async';
         wrap.appendChild(img);
         muteBtn.style.display = 'none';
       }
@@ -862,7 +933,7 @@
               <div class="ui-main">
                 <div class="ui-grid"${v.image ? '' : ' style="grid-template-columns:1fr"'}>
                   ${v.image ? `<div class="ui-image-wrap">
-                    <img src="${v.image}" alt="${v.name}" class="ui-img${v.imageFit === 'contain' ? ' ui-img--contain' : ''}">
+                    <img src="${v.image}" alt="${v.name}" loading="lazy" decoding="async" class="ui-img${v.imageFit === 'contain' ? ' ui-img--contain' : ''}">
                     <div class="ui-img-label">${v.name}_ASSET_v1.0</div>
                   </div>`
                   : ''}
@@ -874,7 +945,7 @@
                     <p class="ui-desc">${v.desc}</p>
                     ${v.gallery ? `
                       <div class="ui-gallery">
-                        ${v.gallery.map(img => `<img src="${img}" alt="gallery image" class="ui-gallery-img">`).join('')}
+                        ${v.gallery.map(img => `<img src="${img}" alt="gallery image" loading="lazy" decoding="async" class="ui-gallery-img">`).join('')}
                       </div>
                     ` : ''}
                     <div class="ui-specs">
@@ -943,7 +1014,7 @@
             const itemsHtml = previewItems.map(item => {
               const rot = (Math.random() * 6 - 3).toFixed(1);
               return `<div class="revolver-item" style="--r: ${rot}deg">
-                  <img src="${item.src}" 
+                  <img src="${imgThumb(item.src, 360)}" 
                        decoding="async" 
                        loading="lazy" 
                        onload="this.classList.add('loaded')">
@@ -954,7 +1025,7 @@
             const galleryItemsHtml = sec.items.map(item => `
               <div class="photo-gallery-cell">
                 <div class="photo-gallery-skeleton"></div>
-                <img src="" data-src="${item.src}" decoding="async" class="photo-gallery-img">
+                <img src="" data-src="${imgThumb(item.src, 800)}" decoding="async" class="photo-gallery-img">
               </div>
             `).join('');
 
@@ -999,7 +1070,7 @@
           if (sec.layout === 'grid') {
             const cardsHtml = sec.items.map(item => `
               <a href="${item.url}" target="_blank" class="podcast-card">
-                <img src="${item.thumb}" alt="${item.title}" loading="lazy">
+                <img src="${ytThumb(item.thumb)}" alt="${esc(item.title)}" loading="lazy" decoding="async">
               </a>
             `).join('');
 
@@ -1017,8 +1088,8 @@
 
           const cardsHtml = sec.items.map((item, itemIdx) => {
             const mediaTag = item.type === 'video'
-              ? `<video src="${item.src}" autoplay muted loop playsinline></video>`
-              : `<img src="${item.src}" alt="${item.label}" loading="lazy">`;
+              ? `<video data-src="${videoSmall(item.src, 480)}" poster="${videoPoster(item.src, 480)}" preload="none" muted loop playsinline></video>`
+              : `<img src="${imgThumb(item.src, 480)}" alt="${esc(item.label)}" loading="lazy" decoding="async">`;
 
             const delay = (rowIdx * 0.3) + (itemIdx * 0.15);
             return `
@@ -1089,7 +1160,7 @@
                 <div class="pc-dot"></div>
               </div>
               <div class="pc-img-wrap">
-                <img src="${p.preview}" alt="${p.name}">
+                <img src="${imgThumb(p.preview, 720)}" alt="${esc(p.name)}" loading="lazy" decoding="async">
               </div>
             </div>
             ` : ''}
@@ -1390,6 +1461,7 @@
     // ──────────────────────────────────────────────────────────────
     renderStops();
     setStop(currentStop); // Initialize position and hash
+    loadContent();
 
     // Re-render stop positions on resize
     window.addEventListener('resize', () => {
