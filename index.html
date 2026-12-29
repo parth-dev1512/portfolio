@@ -45,7 +45,7 @@
     .vignette {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at center, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.5) 100%);
+      background: radial-gradient(circle at center, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.8) 100%);
       z-index: 2;
       pointer-events: none;
     }
@@ -866,7 +866,7 @@
     const bgCanvas = document.getElementById('wordField');
     const bgCtx = bgCanvas.getContext('2d');
     const baseLayer = document.createElement('canvas'); // static dim text, drawn once per resize
-    const BASE_ALPHA = 0.34;   // resting opacity
+    const BASE_ALPHA = 0.13;   // resting opacity
     const GLOW_RADIUS = 120;   // px around the cursor that lights up
     const FONT_SIZE = 10, ROW_H = 13, GAP = 7;
     let bgWords = [];
@@ -991,10 +991,6 @@
     }, { passive: true });
     window.addEventListener('resize', buildWords);
     buildWords();
-    // Redraw once Inter has loaded (so resting and lit words line up), and if the
-    // browser drops the canvas contents, e.g. after the tab was asleep
-    if (document.fonts) document.fonts.load(`${FONT_SIZE}px Inter`).then(buildWords, () => {});
-    bgCanvas.addEventListener('contextrestored', buildWords);
     requestAnimationFrame(bgLoop);
 
     // ── Music Player (YouTube Music playlist) ──
