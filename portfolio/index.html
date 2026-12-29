@@ -547,6 +547,8 @@
 
     let hasLoadedCode = false;
     let hasLoadedCreative = false;
+    let codeLoaderInterval = null; // set while the code page loader is counting
+    let renderTimer = null;        // pending content swap
 
     // ──────────────────────────────────────────────────────────────
     // RENDER PREVIEW
@@ -555,9 +557,18 @@
       const s = STOPS[currentStop];
       const preview = document.getElementById('preview');
 
+      // Re-render requested (e.g. content.json arrived) while the code loader is
+      // running: let it finish, it builds from the latest data at 100%
+      if (s.id === 'code' && codeLoaderInterval) return;
+
+      // Anything still pending belongs to an earlier render
+      clearInterval(codeLoaderInterval);
+      codeLoaderInterval = null;
+      clearTimeout(renderTimer);
+
       // Check if we need to show the "Tech Portal loading" animation
       if (s.id === 'code' && !hasLoadedCode) {
-        hasLoadedCode = true;
+        preview.classList.remove('fade');
         preview.innerHTML = `
           <div class="portal-loader-v2">
             <div class="loader-col-left">
@@ -595,26 +606,30 @@
         // Counter logic
         let count = 30;
         const percentEl = document.getElementById('loadPercent');
-        const interval = setInterval(() => {
+        codeLoaderInterval = setInterval(() => {
           count += 1;
           percentEl.innerText = count.toString().padStart(2, '0') + '%';
           if (count >= 100) {
-            clearInterval(interval);
-            setTimeout(() => {
-              preview.classList.add('fade');
-              setTimeout(() => {
-                preview.innerHTML = buildPreview(s);
-                preview.classList.remove('fade');
-                attachFilterEvents(preview);
-              }, 180);
+            clearInterval(codeLoaderInterval);
+            renderTimer = setTimeout(() => {
+              codeLoaderInterval = null;
+              hasLoadedCode = true;
+              swapPreview(s);
             }, 500);
           }
         }, 30); // 100 steps * 30ms = 3000ms
         return;
       }
 
+      swapPreview(s);
+    }
+
+    // Fade out, replace the preview content, fade back in
+    function swapPreview(s) {
+      const preview = document.getElementById('preview');
+      clearTimeout(renderTimer);
       preview.classList.add('fade');
-      setTimeout(() => {
+      renderTimer = setTimeout(() => {
         preview.innerHTML = buildPreview(s);
         preview.classList.remove('fade');
         attachFilterEvents(preview);
