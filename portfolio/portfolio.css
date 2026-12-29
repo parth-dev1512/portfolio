@@ -1089,6 +1089,51 @@ body {
   line-height: 1.4;
 }
 
+/* Highlighted entries: two large cards on top, the rest in a row below */
+.pixel-ini-card.featured {
+  grid-column: 1 / -1;
+  background: rgba(152, 251, 152, 0.08);
+  border: 2px solid #98fb98;
+  border-left-width: 8px;
+  padding: 28px 30px;
+}
+
+.featured .pic-header {
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.featured .pic-name {
+  font-size: 30px;
+  line-height: 1.15;
+}
+
+.featured .pic-role {
+  font-size: 17px;
+  color: #98fb98;
+}
+
+.featured .pic-detail {
+  font-size: 17px;
+  color: #ccc;
+}
+
+@media (min-width: 1024px) {
+  .pixel-ini-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .pixel-ini-card.featured {
+    grid-column: span 2;
+  }
+
+  .pixel-ini-card:not(.featured) .pic-header {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
 .pixel-footer-msg {
   text-align: center;
   color: #444;

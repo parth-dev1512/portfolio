@@ -28,8 +28,8 @@ export function staticHtml(c) {
   return `
     <div class="static-content">
       <h1>Projects and Work by Parth Agarwal</h1>${[
-    section('Experience', c.experience.map(e => entry(`${esc(e.role)}, ${esc(e.name)}`, esc(e.detail)))),
     section('Projects', c.projects.map(p => entry(link(p.url, p.name), esc(p.desc), esc(p.tags.join(', '))))),
+    section('Experience', c.experience.map(e => entry(`${esc(e.role)}, ${esc(e.name)}`, esc(e.detail)))),
     section('Current Projects', c.currentProjects.map(p => entry(esc(p.name), esc(p.desc)))),
     section('Ventures', c.ventures.map(v => entry(`${esc(v.name)} (${esc(v.year)})`, esc(v.tagline), esc(v.desc), v.links.map(l => link(l.url, l.label)).join(' · ')))),
     section('Community', c.community.map(m => entry(esc(m.name), esc(m.role), esc(m.detail)))),

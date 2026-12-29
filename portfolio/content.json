@@ -174,14 +174,14 @@
       "detail": "Interned on AI automation at Altudo."
     },
     {
-      "name": "Ashoka Impact Finance Club",
-      "role": "Director of Tech",
-      "detail": "Director of Tech for the Ashoka Impact Finance Club."
-    },
-    {
       "name": "Computer Science Society",
       "role": "President",
       "detail": "Starting as a member and then eventually as the President of CS Society at Ashoka, we work on building a community of CS driven students and host events and workshops for the same at Ashoka University."
+    },
+    {
+      "name": "Ashoka Impact Finance Club",
+      "role": "Director of Tech",
+      "detail": "Director of Tech for the Ashoka Impact Finance Club."
     },
     {
       "name": "Birlasoft",
@@ -346,7 +346,7 @@
     },
     {
       "name": "Agneepath",
-      "role": "Member -> Head of Events and Logistics",
+      "role": "Member -> Head of Events and Logistics -> Fest Secretary",
       "color": "#FF6B6B",
       "sticker": "",
       "detail": "Agneepath is the Sports fest of Ashoka University, the biggest fest on campus."

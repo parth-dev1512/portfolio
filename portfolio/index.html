@@ -81,33 +81,6 @@
     <div class="static-content">
       <h1>Projects and Work by Parth Agarwal</h1>
       <section>
-        <h2>Experience</h2>
-        <article>
-          <h3>AI Automation Intern, Altudo</h3>
-          <p>Interned on AI automation at Altudo.</p>
-        </article>
-        <article>
-          <h3>Director of Tech, Ashoka Impact Finance Club</h3>
-          <p>Director of Tech for the Ashoka Impact Finance Club.</p>
-        </article>
-        <article>
-          <h3>President, Computer Science Society</h3>
-          <p>Starting as a member and then eventually as the President of CS Society at Ashoka, we work on building a community of CS driven students and host events and workshops for the same at Ashoka University.</p>
-        </article>
-        <article>
-          <h3>Software Testing Intern, Birlasoft</h3>
-          <p>Worked on testing and quality assurance for enterprise-level software solutions, ensuring high standards of reliability and performance.</p>
-        </article>
-        <article>
-          <h3>Founder, IT Society</h3>
-          <p>A community-driven effort to build dialogue and host events around Technology in GD Goenka World School</p>
-        </article>
-        <article>
-          <h3>Director of Technology, ASITFP</h3>
-          <p>Played the role as the Director of Technology for Ashoka Society for International Trade and Foreign Policy, managing the society's online presence and IT.</p>
-        </article>
-      </section>
-      <section>
         <h2>Projects</h2>
         <article>
           <h3><a href="https://astifp.github.io/astifp/blog.html">International Trade Journal</a></h3>
@@ -148,6 +121,33 @@
           <h3>Photobooth</h3>
           <p>A photobooth I built in code that can be set up anywhere with just a laptop, a camera and a printer.</p>
           <p>Photobooth, Events</p>
+        </article>
+      </section>
+      <section>
+        <h2>Experience</h2>
+        <article>
+          <h3>AI Automation Intern, Altudo</h3>
+          <p>Interned on AI automation at Altudo.</p>
+        </article>
+        <article>
+          <h3>President, Computer Science Society</h3>
+          <p>Starting as a member and then eventually as the President of CS Society at Ashoka, we work on building a community of CS driven students and host events and workshops for the same at Ashoka University.</p>
+        </article>
+        <article>
+          <h3>Director of Tech, Ashoka Impact Finance Club</h3>
+          <p>Director of Tech for the Ashoka Impact Finance Club.</p>
+        </article>
+        <article>
+          <h3>Software Testing Intern, Birlasoft</h3>
+          <p>Worked on testing and quality assurance for enterprise-level software solutions, ensuring high standards of reliability and performance.</p>
+        </article>
+        <article>
+          <h3>Founder, IT Society</h3>
+          <p>A community-driven effort to build dialogue and host events around Technology in GD Goenka World School</p>
+        </article>
+        <article>
+          <h3>Director of Technology, ASITFP</h3>
+          <p>Played the role as the Director of Technology for Ashoka Society for International Trade and Foreign Policy, managing the society's online presence and IT.</p>
         </article>
       </section>
       <section>
@@ -234,7 +234,7 @@
         </article>
         <article>
           <h3>Agneepath</h3>
-          <p>Member -&gt; Head of Events and Logistics</p>
+          <p>Member -&gt; Head of Events and Logistics -&gt; Fest Secretary</p>
           <p>Agneepath is the Sports fest of Ashoka University, the biggest fest on campus.</p>
         </article>
       </section>
@@ -434,8 +434,8 @@
         ],
         initiatives: [
           { name: 'Altudo', role: 'AI Automation Intern', detail: 'Interned on AI automation at Altudo.' },
-          { name: 'Ashoka Impact Finance Club', role: 'Director of Tech', detail: 'Director of Tech for the Ashoka Impact Finance Club.' },
           { name: 'Computer Science Society', role: 'President', detail: 'Starting as a member and then eventually as the President of CS Society at Ashoka, we work on building a community of CS driven students and host events and workshops for the same at Ashoka University.' },
+          { name: 'Ashoka Impact Finance Club', role: 'Director of Tech', detail: 'Director of Tech for the Ashoka Impact Finance Club.' },
           { name: 'Birlasoft', role: 'Software Testing Intern', detail: 'Worked on testing and quality assurance for enterprise-level software solutions, ensuring high standards of reliability and performance.' },
           { name: 'IT Society', role: 'Founder', detail: 'A community-driven effort to build dialogue and host events around Technology in GD Goenka World School' },
           { name: 'ASITFP', role: 'Director of Technology', detail: 'Played the role as the Director of Technology for Ashoka Society for International Trade and Foreign Policy, managing the society\'s online presence and IT.' },
@@ -517,7 +517,7 @@
         clubs: [
           { name: 'Computer Science Society', role: 'Member -> Head of Marketing -> President', color: '#FFD23F', sticker: '', detail: 'Computer Science Society is a student-run organization that promotes the study and appreciation of computer science at Ashoka University.' },
           { name: 'Tinsukia Model United Nations', role: 'Founder', color: '#9EEAFF', sticker: '', detail: 'The first Model United Nations conference of Upper Assam' },
-          { name: 'Agneepath', role: 'Member -> Head of Events and Logistics', color: '#FF6B6B', sticker: '', detail: 'Agneepath is the Sports fest of Ashoka University, the biggest fest on campus.' },
+          { name: 'Agneepath', role: 'Member -> Head of Events and Logistics -> Fest Secretary', color: '#FF6B6B', sticker: '', detail: 'Agneepath is the Sports fest of Ashoka University, the biggest fest on campus.' },
 
         ]
       },
@@ -1415,8 +1415,9 @@
           </div>
         `).join('');
 
-        const initiativeHtml = s.initiatives.map(ini => `
-          <div class="pixel-ini-card">
+        // The first two entries (by Order in Notion) are shown large and highlighted
+        const initiativeHtml = s.initiatives.map((ini, i) => `
+          <div class="pixel-ini-card${i < 2 ? ' featured' : ''}">
             <div class="pic-header">
               <span class="pic-name">${ini.name}</span>
               <span class="pic-role">${ini.role}</span>
@@ -1427,16 +1428,6 @@
 
         return `
           <div class="pixel-container">
-            <div class="experience-section">
-              <div class="exp-header">
-                <span class="exp-title">Experience</span>
-                <div class="exp-line"></div>
-              </div>
-              <div class="pixel-ini-list">
-                ${initiativeHtml}
-              </div>
-            </div>
-            
             <div class="pixel-hero">
               <div class="pixel-title-wrap">
                 <span class="pixel-eyebrow">${s.eyebrow}</span>
@@ -1462,6 +1453,16 @@
               </div>
               <div class="pixel-project-grid">
                 ${projectHtml}
+              </div>
+            </div>
+            
+            <div class="experience-section">
+              <div class="exp-header">
+                <span class="exp-title">Experience</span>
+                <div class="exp-line"></div>
+              </div>
+              <div class="pixel-ini-list">
+                ${initiativeHtml}
               </div>
             </div>
             
