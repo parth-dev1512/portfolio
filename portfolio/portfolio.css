@@ -274,6 +274,28 @@ body {
   overflow: hidden;
 }
 
+/* Plain-HTML copy of the content, only shown when JavaScript is off */
+.static-content {
+  padding: 24px;
+  line-height: 1.5;
+}
+
+.static-content h2 {
+  margin: 28px 0 8px;
+}
+
+.static-content h3 {
+  margin: 14px 0 2px;
+}
+
+.static-content ul {
+  padding-left: 20px;
+}
+
+.js .static-content {
+  display: none;
+}
+
 /* Preview header */
 .preview-header {
   padding: 18px 24px 16px;

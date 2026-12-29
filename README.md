@@ -24,7 +24,7 @@ npx serve .
 
 Projects, current projects, experience, certificates, contact links, ventures, community and the creative media lists live in the **Portfolio CMS** page in Notion (one database each). Add a row to add an item, untick **Published** to hide it, use **Order** to sort.
 
-`.github/workflows/sync-notion.yml` runs `scripts/sync-notion.mjs` every 15 minutes (or on demand from the Actions tab), writes `portfolio/content.json` and commits it when it changed. The site loads that file at runtime; the data in `portfolio/index.html` is only a fallback.
+`.github/workflows/sync-notion.yml` runs `scripts/sync-notion.mjs` every 15 minutes (or on demand from the Actions tab), writes `portfolio/content.json` and commits it when it changed. The site loads that file at runtime; the data in the `portfolio/index.html` script is only a fallback. The sync also writes the same content into `portfolio/index.html` as plain HTML (`scripts/build-static.mjs`) for search engines and AI crawlers that don't run JavaScript.
 
 One-time setup:
 1. Create an internal integration at notion.so/profile/integrations and copy its secret.

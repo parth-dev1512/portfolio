@@ -26,10 +26,10 @@ jobs:
         run: node scripts/sync-notion.mjs
       - name: Commit if changed
         run: |
-          if [ -n "$(git status --porcelain portfolio/content.json)" ]; then
+          if [ -n "$(git status --porcelain portfolio/content.json portfolio/index.html)" ]; then
             git config user.name "portfolio-sync"
             git config user.email "portfolio-sync@users.noreply.github.com"
-            git add portfolio/content.json
+            git add portfolio/content.json portfolio/index.html
             git commit -m "Sync content from Notion"
             git push
           fi

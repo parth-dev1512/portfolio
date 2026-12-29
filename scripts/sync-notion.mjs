@@ -4,6 +4,7 @@
 // No dependencies (Node 18+). Rows with Published unticked are skipped; rows sort by Order.
 import { writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { buildStatic } from './build-static.mjs';
 
 const OUT = fileURLToPath(new URL('../portfolio/content.json', import.meta.url));
 const API = 'https://api.notion.com/v1';
@@ -105,9 +106,12 @@ async function main() {
   // Never publish an empty site because of a bad sync.
   if (!content.projects.length || !content.creative.films.length) throw new Error('Sync returned no projects/films; refusing to overwrite content.json');
   const next = JSON.stringify(content, null, 2) + '\n';
-  if (existsSync(OUT) && readFileSync(OUT, 'utf8') === next) return console.log('content.json unchanged');
-  writeFileSync(OUT, next);
-  console.log('content.json updated');
+  if (existsSync(OUT) && readFileSync(OUT, 'utf8') === next) console.log('content.json unchanged');
+  else {
+    writeFileSync(OUT, next);
+    console.log('content.json updated');
+  }
+  buildStatic();
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch(e => { console.error(e.message); process.exit(1); });

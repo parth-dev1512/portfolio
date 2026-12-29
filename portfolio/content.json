@@ -5,7 +5,7 @@
       "cats": [
         "websites"
       ],
-      "desc": "A platform created for the Ashoka Society for International Trade and Foregin Policy to post their blogs.",
+      "desc": "A platform created for the Ashoka Society for International Trade and Foreign Policy to post their blogs.",
       "tags": [
         "Typescript",
         "CSS"
@@ -196,7 +196,7 @@
     {
       "name": "ASITFP",
       "role": "Director of Technology",
-      "detail": "Played the role as the Director of Technology for Ashoka Society for International Trade and Foreign Policy, managin the society's online presence and IT ."
+      "detail": "Played the role as the Director of Technology for Ashoka Society for International Trade and Foreign Policy, managing the society's online presence and IT."
     }
   ],
   "certificates": [
